@@ -22,8 +22,8 @@ a.item:active{border-color:var(--point)}
 .thumb{flex:0 0 54px;width:54px;height:72px;border-radius:8px;object-fit:cover;background:var(--line)}
 .no{flex:0 0 auto;font-weight:800;color:var(--point);font-size:20px;min-width:52px;text-align:center}
 .txt{flex:1 1 auto;min-width:0}
-.name{font-weight:700;font-size:17px;overflow-wrap:anywhere}
-.vid{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.name{font-weight:700;font-size:17px;word-break:keep-all;overflow-wrap:anywhere}
+.vid{font-size:13px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
 .go{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--point);white-space:nowrap}
 .empty{color:var(--sub);text-align:center;padding:28px 0}
 footer{margin-top:22px;font-size:12px;color:var(--sub);text-align:center}
@@ -50,8 +50,8 @@ footer a{color:inherit}
   items = items.filter(i => /^https:\/\/link\.coupang\.com\/a\/[A-Za-z0-9]+$/.test(i.link)).sort((a, b) => b.no - a.no);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const draw = () => {
-    const k = q.value.trim().toLowerCase().replace(/번$/, '');
-    const hit = items.filter(i => !k || String(i.no) === k || (i.product + ' ' + i.video).toLowerCase().includes(k));
+    const k = q.value.toLowerCase().replace(/\s+/g, '').replace(/번$/, '');
+    const hit = items.filter(i => !k || String(i.no) === k || (i.product + i.video).toLowerCase().replace(/\s+/g, '').includes(k));
     list.replaceChildren(...hit.map(i => {
       const li = el('li'), a = el('a', 'item');
       a.href = i.link; a.target = '_blank'; a.rel = 'noopener sponsored nofollow';
