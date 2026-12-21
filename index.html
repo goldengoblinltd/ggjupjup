@@ -25,6 +25,7 @@ a.item:active{border-color:var(--point)}
 .name{font-weight:700;font-size:17px;word-break:keep-all;overflow-wrap:anywhere}
 .vid{font-size:13px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
 .go{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--point);white-space:nowrap}
+.video-link{display:inline-block;margin:4px 0 0 10px;color:var(--point);font-size:13px;font-weight:700}
 .empty{color:var(--sub);text-align:center;padding:28px 0}
 footer{margin-top:22px;font-size:12px;color:var(--sub);text-align:center}
 footer a{color:inherit}
@@ -59,7 +60,13 @@ footer a{color:inherit}
       img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(i.videoId) + '/hqdefault.jpg';
       const t = el('span', 'txt'); t.append(el('span', 'name', i.product), el('br'), el('span', 'vid', i.video));
       a.append(el('span', 'no', i.no + '번'), img, t, el('span', 'go', '쿠팡에서 보기'));
-      li.append(a); return li;
+      li.append(a);
+      if (i.no >= 39 && i.no <= 41) {
+        const v = el('a', 'video-link', '쇼츠 영상 보기');
+        v.href = 'https://www.youtube.com/shorts/' + encodeURIComponent(i.videoId);
+        v.target = '_blank'; v.rel = 'noopener'; li.append(v);
+      }
+      return li;
     }));
     empty.hidden = hit.length > 0;
   };
